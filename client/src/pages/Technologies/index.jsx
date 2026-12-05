@@ -17,7 +17,13 @@ const Technologies = () => {
   return (
     <div id="tech-cont">
       <p className="compass-title">
-        Hover, swipe, or pick a heading below to chart a course through my skills!
+        {/* Touch screens can't hover, so they get their own wording (CSS swaps them) */}
+        <span className="compass-title-pointer">
+          Hover, swipe, or pick a heading below to chart a course through my skills!
+        </span>
+        <span className="compass-title-touch">
+          Swipe the compass or tap a heading below to chart a course through my skills!
+        </span>
       </p>
       <Compass />
     </div>
