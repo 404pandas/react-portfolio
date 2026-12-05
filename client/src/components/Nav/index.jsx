@@ -8,11 +8,46 @@ import {
   MenuItem,
   Typography,
   Box,
+  Divider,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import CompassCalibrationIcon from "@mui/icons-material/CompassCalibration";
 import gsap from "gsap";
 import { socialLinks } from "../../utils/links";
+
+// Mobile/tablet menu: same ink-and-parchment look as the corner dock and
+// page-turn buttons, instead of MUI's default white.
+const menuButtonSx = {
+  backgroundColor: "var(--tan)",
+  color: "var(--brown)",
+  border: "2px solid var(--black)",
+  boxShadow: "3px 3px 0 var(--black)",
+  p: "6px",
+  transition: "transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s",
+  "&:hover, &.Mui-focusVisible": {
+    backgroundColor: "var(--dark-tan)",
+    transform: "translate(-1px, -1px)",
+    boxShadow: "4px 4px 0 var(--black)",
+  },
+  "&.Mui-focusVisible": { outline: "3px solid var(--tan)", outlineOffset: "2px" },
+};
+
+const menuPaperSx = {
+  mt: 1.5,
+  minWidth: 210,
+  backgroundColor: "var(--tan)",
+  border: "2px solid var(--black)",
+  borderRadius: "8px",
+  boxShadow: "4px 4px 0 var(--black)",
+  "& .MuiMenu-list": { py: 0.75 },
+};
+
+const menuItemSx = {
+  color: "var(--brown)",
+  fontFamily: "'Merienda', cursive",
+  fontWeight: "bold",
+  "&:hover, &.Mui-focusVisible": { backgroundColor: "var(--dark-tan)", color: "var(--black)" },
+};
 
 export default function PirateNav() {
   const [anchorEl, setAnchorEl] = useState(null);
@@ -120,13 +155,17 @@ export default function PirateNav() {
           ) : (
             <div>
               <IconButton
-                color="inherit"
                 onClick={handleMenuOpen}
+                sx={menuButtonSx}
                 aria-label={anchorEl ? "Close menu" : "Open menu"}
                 aria-haspopup="true"
                 aria-expanded={Boolean(anchorEl)}
               >
-                {anchorEl ? <CloseIcon /> : <CompassCalibrationIcon />}
+                {anchorEl ? (
+                  <CloseIcon sx={{ color: "var(--brown)" }} />
+                ) : (
+                  <CompassCalibrationIcon sx={{ color: "var(--brown)" }} />
+                )}
               </IconButton>
               <Menu
                 anchorEl={anchorEl}
@@ -134,6 +173,7 @@ export default function PirateNav() {
                 onClose={handleMenuClose}
                 anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
                 transformOrigin={{ vertical: "top", horizontal: "right" }}
+                PaperProps={{ sx: menuPaperSx }}
               >
                 {links.map((link) => (
                   <MenuItem
@@ -141,11 +181,14 @@ export default function PirateNav() {
                     onClick={handleMenuClose}
                     component={Link}
                     to={link.path}
-                    sx={{ color: "var(--black)", fontFamily: "'Merienda', cursive", fontWeight: "bold" }}
+                    sx={{ ...menuItemSx, color: "var(--black)" }}
                   >
                     {link.name}
                   </MenuItem>
                 ))}
+                <Divider
+                  sx={{ my: 0.5, mx: 1.5, borderColor: "var(--brown)", borderStyle: "dashed", borderBottomWidth: 2 }}
+                />
                 {socialLinks.map((link) => (
                   <MenuItem
                     key={link.id}
@@ -154,7 +197,7 @@ export default function PirateNav() {
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
-                    sx={{ color: "var(--brown)", fontFamily: "'Merienda', cursive", fontWeight: "bold" }}
+                    sx={menuItemSx}
                   >
                     {link.label} ↗
                   </MenuItem>
