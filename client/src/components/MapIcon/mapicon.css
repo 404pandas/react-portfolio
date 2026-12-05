@@ -5,6 +5,10 @@
   left: 0;
   width: 100vw;
   height: 100vh;
+  /* The MUI grid's spacing pokes 8px past each edge, which let phones
+     scroll/wiggle sideways. Clip only the sideways overflow (vertical stays
+     visible, so labels, ripples and sparks are untouched). */
+  overflow-x: clip;
 }
 
 .flexbox-turn-on {
