@@ -183,7 +183,55 @@ p {
   text-align: center;
 }
 
+/* Page-turn buttons: same ink-and-parchment pills as the corner dock */
+.controls button {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  background: var(--brown);
+  color: var(--tan);
+  border: 2px solid var(--black);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--black);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s;
+}
+
+.controls button:hover:not(:disabled),
+.controls button:focus-visible {
+  background: var(--dark-tan);
+  color: var(--black);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--black);
+}
+
+.controls button:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+
 .controls button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+/* Desktop (matches the component's 768px isMobile split): pin the arrows
+   to the middle of the book's left and right edges instead of the far
+   corners of the page */
+@media (min-width: 768px) {
+  .controls {
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    width: min(100%, calc(1200px + 3rem));
+    padding: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2;
+  }
 }
