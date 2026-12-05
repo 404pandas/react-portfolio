@@ -2,7 +2,10 @@
   position: fixed;
   left: 24px;
   bottom: 20px;
-  z-index: 50;
+  /* 9004: above the routing map icons (.ind-items, 9003) so the dock stays
+     tappable; same level as the ship (dock is later in the DOM, so it wins)
+     and the modal (portaled to the end of <body>, so the modal still wins). */
+  z-index: 9004;
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
