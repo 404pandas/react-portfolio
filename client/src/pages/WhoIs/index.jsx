@@ -117,11 +117,11 @@ export default function WhoIs() {
         <div className="whois-cta">
           <a
             className="whois-btn"
-            href="https://drive.google.com/file/d/1iRiSHn7CZXkd19QYGYbj8HZ6o-kqLqZ_/view?usp=drive_link"
+            href="https://play.google.com/store/apps/details?id=com.anonymous.whois&hl=en_US"
             target="_blank"
             rel="noreferrer"
           >
-            Download APK
+            Get it on Google Play
           </a>
         </div>
         <span className="whois-platform">Android Only · iOS coming soon</span>
