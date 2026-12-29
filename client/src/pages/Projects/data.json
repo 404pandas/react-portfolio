@@ -10,8 +10,8 @@
   {
     "title": "Who Is...?",
     "description": "A co-op trivia game about each other built with React and Socket.IO, allowing players to compete in real-time. The game features chat, 2,000+ questions, and a dynamic interface for an engaging experience.",
-    "code": "https://github.com/404pandas/whois",
-    "deployment": "https://drive.google.com/file/d/1iRiSHn7CZXkd19QYGYbj8HZ6o-kqLqZ_/view?usp=drive_link",
+    "code": "",
+    "deployment": "https://play.google.com/store/apps/details?id=com.anonymous.whois&hl=en_US",
     "image": "whois",
     "key": 99
   },
