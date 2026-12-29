@@ -32,3 +32,17 @@
     padding: 0.4rem 1rem;
   }
 }
+
+/* Instruction wording: mouse/trackpad users see "Hover", touch screens
+   (no hover ability) see "Swipe ... or tap" instead */
+.compass-title-touch {
+  display: none;
+}
+@media (hover: none) {
+  .compass-title-pointer {
+    display: none;
+  }
+  .compass-title-touch {
+    display: inline;
+  }
+}
